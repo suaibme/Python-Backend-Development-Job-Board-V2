@@ -51,6 +51,7 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
+.env
 
 # Translations
 *.mo
@@ -221,3 +222,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+

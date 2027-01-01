@@ -1,40 +1,14 @@
 from dotenv import load_dotenv; load_dotenv() 
 from flask import Flask, render_template, jsonify 
+from database import load_jobs_from_db
+from sqlalchemy import text 
 
 app = Flask(__name__)
 
-JOBS = [
-  {
-    "id": 1,
-    "title": "Backend Developer",
-    "location": "Remote, Netherlands",
-    "salary": "$70,000", 
-  },
-
-   {
-      "id": 2,
-      "title": "Django Developer",
-      "location": "Poland",
-      "salary": "$42,000", 
-    },
-
-     {
-        "id": 3,
-        "title": "API Developer, Python",
-        "location": "Remote",
-      },
-
-       {
-          "id": 4,
-          "title": "Backend Engineer",
-          "location": "San Francisco",
-          "salary": "$ 10,000, 000", 
-        }
-]
-
 @app.route("/")
 def hello_world():
-  return render_template("home.html", jobs=JOBS)
+  jobs = load_jobs_from_db()
+  return render_template("home.html", jobs=jobs)
 
 @app.route("/api/jobs")
 def list_jobs():
